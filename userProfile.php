@@ -2,7 +2,6 @@
 session_start();
 include("config.php");
 
-// Check login
 if (!isset($_SESSION['user'])) {
     header("Location: login.php");
     exit();
@@ -364,7 +363,7 @@ $firstLetter = strtoupper(substr($user['name'], 0, 1));
                 to the day you return home, we are dedicated to making your travel experience seamless and enriching.
             </p>
             <div class="showcase__btn">
-                <a href="book.php" class="btn">
+                <a href="search.php" class="btn">
                     Book A Flight Now
                     <span><i class="ri-arrow-right-line"></i></span>
                 </a>
