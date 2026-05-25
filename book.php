@@ -7,7 +7,6 @@ if ($_POST && !empty($_POST['ajax'])) {
     $destination = trim($_POST['destination'] ?? '');
     $message = trim($_POST['message']);
     
-    // Validation
     if (empty($name) || empty($email) || empty($phone) || empty($message)) {
         echo json_encode(['status' => 'error', 'msg' => 'Please fill all required fields!']);
         exit;
@@ -101,7 +100,6 @@ if ($_POST && !empty($_POST['ajax'])) {
         </form>
     </section>
 
-    <!-- Full Screen Success Modal -->
     <div id="successModal" class="success-full">
         <i class="ri-check-double-line success-icon"></i>
         <div class="success-title">✅ Successfully Booked!</div>

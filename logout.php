@@ -1,7 +1,6 @@
 <?php
 session_start();
 
-// Check role before destroying
 $isAdmin = isset($_SESSION['admin']);
 
 session_unset();

@@ -2,13 +2,11 @@
 session_start();
 include("config.php");
 
-// Admin check
 if(!isset($_SESSION['admin'])){
     header("Location: adminLogin.php");
     exit();
 }
 
-// INSERT FLIGHT
 if(isset($_POST['addFlight'])){
 
     $airline = mysqli_real_escape_string($conn, $_POST['airline']);
@@ -18,7 +16,6 @@ if(isset($_POST['addFlight'])){
     $arrival_time = $_POST['arrival_time'];
     $price = $_POST['price'];
 
-    // Insert query with time fields
     $query = "INSERT INTO flights 
     (airline, source, destination, departure_time, arrival_time, price)
     VALUES 
@@ -71,7 +68,6 @@ body{
     color:white;
 }
 
-/* FORM */
 .container{
     width:420px;
     margin:50px auto;

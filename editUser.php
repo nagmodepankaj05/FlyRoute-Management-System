@@ -2,20 +2,16 @@
 session_start();
 include("config.php");
 
-// Admin check
 if(!isset($_SESSION['admin'])){
     header("Location: adminLogin.php");
     exit();
 }
 
-// GET USER ID
 $id = $_GET['id'];
 
-// FETCH USER DATA
 $result = mysqli_query($conn, "SELECT * FROM users WHERE id='$id'");
 $user = mysqli_fetch_assoc($result);
 
-// UPDATE USER
 if(isset($_POST['updateUser'])){
 
     $name = $_POST['name'];
@@ -23,14 +19,13 @@ if(isset($_POST['updateUser'])){
     $phone = $_POST['phone'];
     $password = $_POST['password'];
 
-    // If password not empty → update it
     if(!empty($password)){
         $password = password_hash($password, PASSWORD_DEFAULT);
         mysqli_query($conn, "UPDATE users 
             SET name='$name', email='$email', phone='$phone', password='$password'
             WHERE id='$id'");
     } else {
-        // If password empty → keep old password
+        
         mysqli_query($conn, "UPDATE users 
             SET name='$name', email='$email', phone='$phone'
             WHERE id='$id'");

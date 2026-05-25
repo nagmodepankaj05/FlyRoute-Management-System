@@ -1,14 +1,11 @@
 <?php
 include("config.php");
 
-// Get booking id
 $booking_id = $_GET['booking_id'];
 
-// Fetch booking
 $bookingQuery = mysqli_query($conn, "SELECT * FROM bookings WHERE id='$booking_id'");
 $booking = mysqli_fetch_assoc($bookingQuery);
 
-// Fetch passengers
 $passengers = mysqli_query($conn, "SELECT * FROM passengers WHERE booking_id='$booking_id'");
 ?>
 
@@ -26,7 +23,6 @@ body{
     color:#333;
 }
 
-/* Ticket Container */
 .ticket{
     width:700px;
     margin:50px auto;
@@ -36,7 +32,6 @@ body{
     box-shadow:0 20px 50px rgba(0,0,0,0.4);
 }
 
-/* Header */
 .header{
     background:linear-gradient(135deg,#ff8c00,#ff3c00);
     color:white;
@@ -45,24 +40,20 @@ body{
     font-size:24px;
 }
 
-/* Content */
 .content{
     padding:20px;
 }
 
-/* Row */
 .row{
     display:flex;
     justify-content:space-between;
     margin:10px 0;
 }
 
-/* Section */
 .section{
     margin-top:20px;
 }
 
-/* Passenger Box */
 .passenger{
     background:#f4f4f4;
     padding:10px;
@@ -70,7 +61,6 @@ body{
     margin-bottom:10px;
 }
 
-/* Button */
 .btn{
     display:block;
     width:90%;
@@ -84,7 +74,6 @@ body{
     cursor:pointer;
 }
 
-/* THANK YOU TEXT */
 .thank-you{
     text-align:center;
     margin-top:20px;
@@ -93,7 +82,6 @@ body{
     color:#555;
 }
 
-/* ✅ HIDE BUTTON WHEN PRINTING */
 @media print {
     .btn {
         display: none;
@@ -116,7 +104,6 @@ body{
 function makePayment(){
     alert("Payment Successful ✅");
 
-    // Print (Download)
     window.print();
 }
 </script>
@@ -161,12 +148,10 @@ function makePayment(){
 
 </div>
 
-<!-- ✅ THANK YOU MESSAGE -->
 <div class="thank-you">
     🙏 Thank you for choosing FlyRoute!
 </div>
 
-<!-- BUTTON (VISIBLE ONLY ON SCREEN) -->
 <button class="btn" onclick="makePayment()">💳 Make Payment & Download Ticket</button>
 
 </div>

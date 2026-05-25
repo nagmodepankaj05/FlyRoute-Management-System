@@ -1,7 +1,7 @@
 <?php
 $servername = "localhost:3307/";
-$username = "root";  // Apna username
-$password = "";      // Apna password
+$username = "root";  
+$password = "";      
 $dbname = "skywings_db";
 
 $conn = new mysqli($servername, $username, $password, $dbname);

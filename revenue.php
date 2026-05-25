@@ -7,10 +7,8 @@ if(!isset($_SESSION['admin'])){
     exit();
 }
 
-// Monthly Filter
 $month = isset($_GET['month']) ? $_GET['month'] : date('m');
 
-// Revenue by day
 $revenueData = mysqli_query($conn, "
 SELECT DATE(travel_date) as day, SUM(total_price) as total 
 FROM bookings 
@@ -18,7 +16,6 @@ WHERE MONTH(travel_date)='$month'
 GROUP BY DATE(travel_date)
 ");
 
-// Store for chart
 $days = [];
 $totals = [];
 
@@ -27,7 +24,6 @@ while($row = mysqli_fetch_assoc($revenueData)){
     $totals[] = $row['total'];
 }
 
-// Most booked routes
 $routes = mysqli_query($conn, "
 SELECT source, destination, COUNT(*) as total 
 FROM bookings 
@@ -35,12 +31,10 @@ GROUP BY source, destination
 ORDER BY total DESC LIMIT 5
 ");
 
-// Total revenue
 $totalRevenue = mysqli_fetch_assoc(mysqli_query($conn, "
 SELECT SUM(total_price) as total FROM bookings
 "))['total'] ?? 0;
 
-// Total bookings
 $totalBookings = mysqli_fetch_assoc(mysqli_query($conn, "
 SELECT COUNT(*) as total FROM bookings
 "))['total'];
@@ -70,7 +64,7 @@ h2{
     text-align:center;
 }
 
-/* Box */
+
 .box{
     background:#1c1c1c;
     padding:20px;
@@ -78,7 +72,6 @@ h2{
     margin-top:20px;
 }
 
-/* Filter */
 .filter{
     text-align:center;
     margin:20px;
@@ -89,7 +82,7 @@ select{
     border-radius:8px;
 }
 
-/* Route List */
+
 .route{
     padding:10px;
     border-bottom:1px solid #333;
@@ -142,7 +135,6 @@ select{
 
 <h2>📊 Revenue Analytics</h2>
 
-<!-- Filter -->
 <div class="filter">
 <form method="GET">
     <select name="month" onchange="this.form.submit()">
@@ -155,13 +147,11 @@ select{
 </form>
 </div>
 
-<!-- Revenue Graph -->
 <div class="box">
     <h3>📈 Monthly Revenue Graph</h3>
     <canvas id="revenueChart"></canvas>
 </div>
 
-<!-- Most Booked Routes -->
 <div class="box">
     <h3>🏆 Most Booked Routes</h3>
 
@@ -173,7 +163,6 @@ select{
     <?php } ?>
 </div>
 
-<!-- Growth Analytics -->
 <div class="box">
     <h3>📊 Growth Analytics</h3>
     <p>Total Revenue: ₹<?php echo number_format($totalRevenue); ?></p>

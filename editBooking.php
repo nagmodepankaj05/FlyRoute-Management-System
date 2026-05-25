@@ -2,13 +2,11 @@
 session_start();
 include("config.php");
 
-// Admin check
 if(!isset($_SESSION['admin'])){
     header("Location: adminLogin.php");
     exit();
 }
 
-// Check ID
 if(!isset($_GET['id'])){
     header("Location: bookingDetails.php");
     exit();
@@ -16,17 +14,13 @@ if(!isset($_GET['id'])){
 
 $id = $_GET['id'];
 
-// Fetch booking
 $booking = mysqli_fetch_assoc(mysqli_query($conn, "SELECT * FROM bookings WHERE id='$id'"));
 
-// Fetch users & flights
 $users = mysqli_query($conn, "SELECT * FROM users");
 $flights = mysqli_query($conn, "SELECT * FROM flights");
 
-// Fetch passengers
 $passengers = mysqli_query($conn, "SELECT * FROM passengers WHERE booking_id='$id'");
 
-// UPDATE LOGIC
 if(isset($_POST['updateBooking'])){
 
     $user_id = $_POST['user_id'];
@@ -34,15 +28,12 @@ if(isset($_POST['updateBooking'])){
     $seats = $_POST['seats'];
     $travel_date = $_POST['travel_date'];
 
-    // Get selected user
     $u = mysqli_fetch_assoc(mysqli_query($conn, "SELECT * FROM users WHERE id='$user_id'"));
 
-    // Get selected flight
     $f = mysqli_fetch_assoc(mysqli_query($conn, "SELECT * FROM flights WHERE id='$flight_id'"));
 
     $total_price = $seats * $f['price'];
 
-    // Update booking
     mysqli_query($conn, "UPDATE bookings SET
         user_name = '{$u['name']}',
         flight_id = '$flight_id',
@@ -54,10 +45,8 @@ if(isset($_POST['updateBooking'])){
         WHERE id='$id'
     ");
 
-    // Delete old passengers
     mysqli_query($conn, "DELETE FROM passengers WHERE booking_id='$id'");
 
-    // Insert updated passengers
     foreach($_POST['pname'] as $key => $pname){
 
         $pemail = $_POST['pemail'][$key];
@@ -145,7 +134,6 @@ function updatePassengers(){
 
     let current = container.children.length;
 
-    // Add passengers if needed
     for(let i = current + 1; i <= seats; i++){
         container.innerHTML += `
         <div class="passenger">
@@ -157,7 +145,6 @@ function updatePassengers(){
         </div>`;
     }
 
-    // Remove extra passengers
     while(container.children.length > seats){
         container.removeChild(container.lastChild);
     }

@@ -2,7 +2,6 @@
 session_start();
 include("config.php");
 
-// Check login
 if(!isset($_SESSION['user'])){
     header("Location: loginPage.php");
     exit();
@@ -10,7 +9,6 @@ if(!isset($_SESSION['user'])){
 
 $username = $_SESSION['user'];
 
-// Cancel booking
 if(isset($_GET['cancel'])){
     $id = $_GET['cancel'];
 
@@ -21,7 +19,6 @@ if(isset($_GET['cancel'])){
     exit();
 }
 
-// Fetch user bookings
 $bookings = mysqli_query($conn, "
 SELECT * FROM bookings 
 WHERE user_name='$username'
@@ -41,7 +38,6 @@ body{
     background: linear-gradient(135deg,#1a0f05,#ff6a00);
 }
 
-/* Container */
 .container{
     width:90%;
     margin:auto;
@@ -53,7 +49,6 @@ h2{
     color:white;
 }
 
-/* Card */
 .card{
     background:white;
     padding:20px;
@@ -66,17 +61,14 @@ h2{
     transition:0.3s;
 }
 
-/* Past booking (faded) */
 .past{
     opacity:0.5;
 }
 
-/* Info */
 .info{
     line-height:1.6;
 }
 
-/* Buttons */
 .actions{
     display:flex;
     flex-direction:column;
@@ -130,12 +122,10 @@ if(mysqli_num_rows($bookings) > 0){
 
     <div class="actions">
 
-        <!-- Download Ticket -->
         <a href="ticket.php?booking_id=<?php echo $b['id']; ?>" class="btn download">
             ⬇ Download Ticket
         </a>
 
-        <!-- Cancel Booking (only future bookings) -->
         <?php if(!$isPast){ ?>
         <a href="?cancel=<?php echo $b['id']; ?>" class="btn cancel" onclick="return confirm('Cancel this booking?')">
             ❌ Cancel Booking

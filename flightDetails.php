@@ -2,23 +2,19 @@
 session_start();
 include("config.php");
 
-// Admin check
 if (!isset($_SESSION['admin'])) {
     header("Location: adminLogin.php");
     exit();
 }
 
-// TOTAL FLIGHTS
 $flightCount = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as total FROM flights"))['total'];
 
-// DELETE FLIGHT
 if (isset($_GET['delete'])) {
     $id = $_GET['delete'];
     mysqli_query($conn, "DELETE FROM flights WHERE id='$id'");
     header("Location: flightDetails.php");
 }
 
-// SEARCH
 $search = "";
 if (isset($_POST['search'])) {
     $search = $_POST['search'];
@@ -45,7 +41,6 @@ if (isset($_POST['search'])) {
             color: white;
         }
 
-        /* NAVBAR */
         .navbar {
             display: flex;
             justify-content: space-between;
@@ -64,7 +59,6 @@ if (isset($_POST['search'])) {
             text-decoration: none;
         }
 
-        /* BOXES */
         .boxes {
             display: flex;
             gap: 20px;
@@ -79,7 +73,6 @@ if (isset($_POST['search'])) {
             text-align: center;
         }
 
-        /* TABLE */
         table {
             width: 95%;
             margin: 20px auto;
@@ -105,7 +98,7 @@ if (isset($_POST['search'])) {
             cursor: pointer;
             margin: 2px;
         }
-        /* SEARCH */ .search-box{ text-align:center; margin:20px; } .search-box input{ width:50%; padding:12px; border-radius:25px; border:none; } .search-box button{ padding:12px; border:none; border-radius:25px; background:#ff6a00; color:white; cursor:pointer; }
+         .search-box{ text-align:center; margin:20px; } .search-box input{ width:50%; padding:12px; border-radius:25px; border:none; } .search-box button{ padding:12px; border:none; border-radius:25px; background:#ff6a00; color:white; cursor:pointer; }
         .btn {
             margin-top: 10px;
             padding: 10px 15px;
@@ -159,15 +152,15 @@ if (isset($_POST['search'])) {
     <div class="search-box">
         <form method="POST"> <input type="text" name="search" placeholder="Search flights..." value="<?php echo $search; ?>"> <button type="submit">Search</button> </form>
     </div>
-    <!-- TABLE -->
+
     <table>
         <tr>
             <th>ID</th>
             <th>Airline</th>
             <th>Source</th>
             <th>Destination</th>
-            <th>Departure</th> <!-- ✅ NEW -->
-            <th>Arrival</th> <!-- ✅ NEW -->
+            <th>Departure</th> 
+            <th>Arrival</th> 
             <th>Price</th>
             <th>Action</th>
         </tr>
@@ -179,7 +172,6 @@ if (isset($_POST['search'])) {
                 <td><?php echo $row['source']; ?></td>
                 <td><?php echo $row['destination']; ?></td>
 
-                <!-- ✅ SHOW TIME -->
                 <td><?php echo $row['departure_time']; ?></td>
                 <td><?php echo $row['arrival_time']; ?></td>
 

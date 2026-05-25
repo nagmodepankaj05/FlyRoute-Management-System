@@ -2,13 +2,11 @@
 session_start();
 include("config.php");
 
-// Admin check
 if(!isset($_SESSION['admin'])){
     header("Location: adminLogin.php");
     exit();
 }
 
-// INSERT USER
 if(isset($_POST['addUser'])){
 
     $name = mysqli_real_escape_string($conn, $_POST['name']);
@@ -16,14 +14,12 @@ if(isset($_POST['addUser'])){
     $phone = mysqli_real_escape_string($conn, $_POST['phone']);
     $password = mysqli_real_escape_string($conn, $_POST['password']); // ❌ Plain password
 
-    // Check if email already exists
     $check = mysqli_query($conn, "SELECT * FROM users WHERE email='$email'");
 
     if(mysqli_num_rows($check) > 0){
         echo "<script>alert('Email already exists!');</script>";
     } else {
 
-        // Insert WITHOUT hashing (so login works)
         mysqli_query($conn, "INSERT INTO users (name, email, phone, password)
         VALUES ('$name','$email','$phone','$password')");
 

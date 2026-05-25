@@ -2,27 +2,22 @@
 session_start();
 include("config.php");
 
-// Admin check
 if(!isset($_SESSION['admin'])){
     header("Location: adminLogin.php");
     exit();
 }
 
-// TOTAL BOOKINGS
 $bookingCount = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as total FROM bookings"))['total'];
 
-// DELETE BOOKING
 if(isset($_GET['delete'])){
     $id = $_GET['delete'];
 
-    // Delete passengers first (important)
     mysqli_query($conn, "DELETE FROM passengers WHERE booking_id='$id'");
     mysqli_query($conn, "DELETE FROM bookings WHERE id='$id'");
 
     header("Location: bookingDetails.php");
 }
 
-// SEARCH
 $search = "";
 if(isset($_POST['search'])){
     $search = $_POST['search'];
@@ -51,7 +46,6 @@ body{
     color:white;
 }
 
-/* NAVBAR */
 .navbar{
     display:flex;
     justify-content:space-between;
@@ -79,7 +73,6 @@ body{
     color:white;
 }
 
-/* BOXES */
 .boxes{
     display:flex;
     gap:20px;
@@ -104,7 +97,6 @@ body{
     cursor:pointer;
 }
 
-/* SEARCH */
 .search-box{
     text-align:center;
     margin:20px;
@@ -126,7 +118,6 @@ body{
     cursor:pointer;
 }
 
-/* TABLE */
 table{
     width:95%;
     margin:20px auto;
@@ -166,7 +157,6 @@ th{
 
 <body>
 
-<!-- NAVBAR -->
 <div class="navbar">
     <div class="logo">✈ FlyRoute</div>
 
@@ -182,7 +172,6 @@ th{
     </div>
 </div>
 
-<!-- BOXES -->
 <div class="boxes">
     <div class="box">
         <h3>Total Bookings</h3>
@@ -197,7 +186,6 @@ th{
     </div>
 </div>
 
-<!-- SEARCH -->
 <div class="search-box">
     <form method="POST">
         <input type="text" name="search" placeholder="Search bookings..." value="<?php echo $search; ?>">
@@ -205,7 +193,6 @@ th{
     </form>
 </div>
 
-<!-- TABLE -->
 <table>
 <tr>
     <th>ID</th>
@@ -230,7 +217,6 @@ th{
     <td>₹<?php echo $row['total_price']; ?></td>
     <td><?php echo $row['travel_date']; ?></td>
 
-    <!-- PASSENGERS -->
     <td>
         <?php
         $pid = $row['id'];

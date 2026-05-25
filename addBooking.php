@@ -2,17 +2,14 @@
 session_start();
 include("config.php");
 
-// Admin check
 if(!isset($_SESSION['admin'])){
     header("Location: adminLogin.php");
     exit();
 }
 
-// Fetch users & flights
 $users = mysqli_query($conn, "SELECT * FROM users");
 $flights = mysqli_query($conn, "SELECT * FROM flights");
 
-// BOOKING LOGIC
 if(isset($_POST['book'])){
 
     $user_id = $_POST['user_id'];
@@ -26,19 +23,16 @@ if(isset($_POST['book'])){
 
     $total_price = $seats * $f['price'];
 
-    // Insert booking
     mysqli_query($conn, "INSERT INTO bookings 
     (user_name, flight_id, source, destination, seats, total_price, travel_date)
     VALUES ('{$u['name']}','$flight_id','{$f['source']}','{$f['destination']}','$seats','$total_price','$travel_date')");
 
     $booking_id = mysqli_insert_id($conn);
 
-    // Insert main user as Passenger 1
     mysqli_query($conn, "INSERT INTO passengers 
     (booking_id, name, email, phone)
     VALUES ('$booking_id','{$u['name']}','{$u['email']}','{$u['phone']}')");
 
-    // Extra passengers
     if(isset($_POST['pname'])){
         foreach($_POST['pname'] as $key => $pname){
             $pemail = $_POST['pemail'][$key];
@@ -50,7 +44,6 @@ if(isset($_POST['book'])){
         }
     }
 
-    // ✅ REDIRECT TO TICKET PAGE
     header("Location: ticket.php?booking_id=".$booking_id);
     exit();
 }
@@ -80,7 +73,6 @@ body{
     box-shadow:0 20px 50px rgba(0,0,0,0.3);
 }
 
-/* Preview Box */
 .preview{
     background:#f5f7fa;
     padding:12px;
@@ -120,7 +112,7 @@ label{
 </style>
 
 <script>
-// Store data in JS
+    
 let usersData = {};
 let flightsData = {};
 

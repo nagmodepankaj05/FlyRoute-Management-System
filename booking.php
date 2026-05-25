@@ -2,18 +2,15 @@
 session_start();
 include("config.php");
 
-// Check login
 if(!isset($_SESSION['user'])){
     header("Location: loginPage.php");
     exit();
 }
 
-// Get user data safely
 $name = $_SESSION['user'];
 $userQuery = mysqli_query($conn, "SELECT * FROM users WHERE name='".mysqli_real_escape_string($conn,$name)."'");
 $user = mysqli_fetch_assoc($userQuery);
 
-// Get flight id safely
 if(!isset($_GET['flight_id'])){
     echo "Invalid Request";
     exit();
@@ -23,14 +20,12 @@ $flight_id = mysqli_real_escape_string($conn, $_GET['flight_id']);
 $flightQuery = mysqli_query($conn, "SELECT * FROM flights WHERE id='$flight_id'");
 $flight = mysqli_fetch_assoc($flightQuery);
 
-// Booking Logic
 if(isset($_POST['book'])){
 
     $seats = intval($_POST['seats']);
     $travel_date = $_POST['travel_date'];
     $total_price = $seats * $flight['price'];
 
-    // Insert booking
     mysqli_query($conn, "INSERT INTO bookings 
     (user_name, flight_id, source, destination, seats, total_price, travel_date) 
     VALUES (
@@ -45,7 +40,6 @@ if(isset($_POST['book'])){
 
     $booking_id = mysqli_insert_id($conn);
 
-    // Insert main user as Passenger 1
     mysqli_query($conn, "INSERT INTO passengers 
     (booking_id, name, email, phone)
     VALUES (
@@ -55,7 +49,6 @@ if(isset($_POST['book'])){
         '{$user['phone']}'
     )");
 
-    // Insert additional passengers
     if(isset($_POST['pname'])){
         foreach($_POST['pname'] as $key => $pname){
 
@@ -74,7 +67,6 @@ if(isset($_POST['book'])){
         }
     }
 
-    // ✅ REDIRECT TO TICKET PAGE
     header("Location: ticket.php?booking_id=".$booking_id);
     exit();
 }
@@ -88,7 +80,6 @@ if(isset($_POST['book'])){
 
 <style>
 
-/* Background */
 body{
     margin:0;
     font-family: 'Segoe UI', sans-serif;
@@ -99,7 +90,6 @@ body{
     align-items:center;
 }
 
-/* Container */
 .container{
     width:420px;
     padding:30px;
@@ -108,7 +98,6 @@ body{
     box-shadow:0 20px 60px rgba(0,0,0,0.3);
 }
 
-/* Flight */
 .flight-box{
     background:#f5f7fa;
     padding:15px;
@@ -116,7 +105,6 @@ body{
     margin-bottom:20px;
 }
 
-/* Inputs */
 input{
     width:100%;
     padding:12px;
@@ -129,7 +117,6 @@ input:focus{
     border-color:#ff6a00;
 }
 
-/* Button */
 button{
     width:100%;
     padding:14px;
@@ -141,7 +128,6 @@ button{
     font-weight:bold;
 }
 
-/* Passenger */
 .passenger{
     background:#f9f9f9;
     padding:10px;
@@ -163,7 +149,6 @@ function generatePassengers(){
 
     container.innerHTML = "";
 
-    // Generate from passenger 2
     for(let i=2; i<=seats; i++){
 
         container.innerHTML += `

@@ -2,29 +2,24 @@
 session_start();
 include("config.php");
 
-// Admin check
 if(!isset($_SESSION['admin'])){
     header("Location: adminLogin.php");
     exit();
 }
 
-// COUNT DATA
 $userCount = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as total FROM users"))['total'];
 $flightCount = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as total FROM flights"))['total'];
 $bookingCount = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as total FROM bookings"))['total'];
 
-// ✅ TOTAL REVENUE
 $revenueData = mysqli_fetch_assoc(mysqli_query($conn, "SELECT SUM(total_price) as total_revenue FROM bookings"));
 $totalRevenue = $revenueData['total_revenue'] ?? 0;
 
-// DELETE USER
 if(isset($_GET['delete'])){
     $id = $_GET['delete'];
     mysqli_query($conn, "DELETE FROM users WHERE id='$id'");
     header("Location: adminDashboard.php");
 }
 
-// SEARCH USER
 $search = "";
 if(isset($_POST['search'])){
     $search = $_POST['search'];
@@ -90,7 +85,6 @@ body{
     margin:10px 0;
 }
 
-/* Buttons */
 .card-btn{
     margin-top:10px;
     padding:10px 15px;
@@ -106,7 +100,6 @@ body{
     transform:scale(1.05);
 }
 
-/* ✅ Revenue Box */
 .revenue-box{
     width:90%;
     margin:20px auto;
@@ -122,7 +115,6 @@ body{
     margin:10px 0;
 }
 
-/* Search */
 .search-box{
     padding:20px;
     text-align:center;
@@ -144,7 +136,6 @@ body{
     cursor:pointer;
 }
 
-/* Table */
 table{
     width:95%;
     margin:20px auto;
@@ -211,7 +202,6 @@ th{
     </div>
 </div>
 
-<!-- ✅ BIG REVENUE BOX -->
 <div class="revenue-box">
     <h2>💰 Total Revenue</h2>
     <h1>₹<?php echo number_format($totalRevenue); ?></h1>
@@ -221,7 +211,6 @@ th{
 </a>
 </div>
 
-<!-- Search -->
 <div class="search-box">
     <form method="POST">
         <input type="text" name="search" placeholder="Search users by name or email..." value="<?php echo $search; ?>">
@@ -229,7 +218,6 @@ th{
     </form>
 </div>
 
-<!-- Users Table -->
 <table>
 <tr>
     <th>ID</th>

@@ -6,7 +6,7 @@ $error = "";
 
 if (isset($_POST['login'])) {
 
-    $email = $_POST['username'];   // actually email
+    $email = $_POST['username'];   
     $password = $_POST['password'];
 
     $query = "SELECT * FROM users WHERE email='$email'";
@@ -16,7 +16,6 @@ if (isset($_POST['login'])) {
 
         $row = mysqli_fetch_assoc($result);
 
-        // VERIFY PASSWORD (VERY IMPORTANT)
         if (password_verify($password, $row['password'])) {
             $_SESSION['user'] = $row['name'];
             header("Location: userProfile.php");
@@ -55,7 +54,6 @@ if (isset($_POST['login'])) {
             overflow: hidden;
         }
 
-        /* Soft glowing orbs (modern look) */
         body::before {
             content: "";
             position: absolute;
@@ -78,7 +76,6 @@ if (isset($_POST['login'])) {
             right: -100px;
         }
 
-        /* Glass Card */
         .container {
             position: relative;
             width: 340px;
@@ -93,13 +90,11 @@ if (isset($_POST['login'])) {
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        /* Title */
         .container h2 {
             margin-bottom: 25px;
             font-weight: 600;
         }
 
-        /* Input Group */
         .input-group {
             position: relative;
             margin-bottom: 20px;
@@ -116,7 +111,6 @@ if (isset($_POST['login'])) {
             font-size: 14px;
         }
 
-        /* Floating Label */
         .input-group label {
             position: absolute;
             top: 50%;
@@ -137,7 +131,7 @@ if (isset($_POST['login'])) {
             padding: 0 5px;
         }
 
-        /* Button */
+  
         .btn {
             width: 100%;
             padding: 12px;
@@ -155,7 +149,7 @@ if (isset($_POST['login'])) {
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
         }
 
-        /* Error */
+
         .error {
             color: #ffd1c1;
             margin-bottom: 15px;
@@ -172,14 +166,13 @@ if (isset($_POST['login'])) {
             text-decoration: none;
         }
 
-        /* Footer text */
+
         .footer {
             margin-top: 15px;
             font-size: 13px;
             color: #ccc;
         }
 
-        /* Responsive */
         @media(max-width:400px) {
             .container {
                 width: 90%;

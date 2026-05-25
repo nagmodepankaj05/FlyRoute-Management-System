@@ -10,23 +10,19 @@ if(isset($_POST['signup'])){
     $password = $_POST['password'];
     $phone = $_POST['phone'];
 
-    // Check if email already exists
     $check = mysqli_query($conn, "SELECT * FROM users WHERE email='$email'");
 
     if(mysqli_num_rows($check) > 0){
         $error = "Email already exists!";
     } else {
 
-        // Hash password
         $hashed_password = password_hash($password, PASSWORD_DEFAULT);
 
-        // Insert data
         $query = "INSERT INTO users (name, email, password, phone) 
                   VALUES ('$name', '$email', '$hashed_password', '$phone')";
 
         if(mysqli_query($conn, $query)){
             
-            // Redirect to login page after success
             header("Location: loginPage.php?success=1");
             exit();
 
@@ -53,7 +49,6 @@ if(isset($_POST['signup'])){
     font-family:'Poppins', sans-serif;
 }
 
-/* Background */
 body{
     height:100vh;
     display:flex;
@@ -104,7 +99,6 @@ h2{
     margin-bottom:20px;
 }
 
-/* Input */
 .input-group{
     position:relative;
     margin-bottom:18px;
@@ -120,7 +114,6 @@ h2{
     outline:none;
 }
 
-/* Floating Label */
 .input-group label{
     position:absolute;
     top:50%;
@@ -139,7 +132,6 @@ h2{
     padding:0 5px;
 }
 
-/* Button */
 .btn{
     width:100%;
     padding:12px;
@@ -157,13 +149,11 @@ h2{
     box-shadow:0 6px 20px rgba(0,0,0,0.3);
 }
 
-/* Error */
 .error{
     color:#f87171;
     margin-bottom:10px;
 }
 
-/* Link */
 .link{
     margin-top:15px;
     font-size:13px;

@@ -162,14 +162,12 @@ nav {
     display: inline-block;
 }
 
-/* Hover effect */
 .btn:hover {
     transform: translateY(-3px);
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
     background: linear-gradient(135deg, #764ba2, #667eea);
 }
 
-/* Active click effect */
 .btn:active {
     transform: scale(0.95);
 }
@@ -774,7 +772,6 @@ footer {
     flex: 1;
 }
 
-/* Ensure nav is above everything */
 nav {
     position: fixed;
     top: 0;
@@ -782,7 +779,6 @@ nav {
     z-index: 999999;
 }
 
-/* Fix header layering */
 header {
     position: relative;
     z-index: 1;
@@ -790,18 +786,15 @@ header {
     overflow: visible;
 }
 
-/* CRITICAL FIX */
 .header__image img {
     position: relative;
-    z-index: 0; /* push image behind */
+    z-index: 0; 
 }
 
-/* Profile */
 .profile {
     position: relative;
 }
 
-/* Dropdown */
 .dropdown {
     position: absolute;
     top: 45px;
@@ -812,10 +805,9 @@ header {
     box-shadow: 0 10px 25px rgba(0,0,0,0.2);
     padding: 15px;
     display: none;
-    z-index: 9999999; /* VERY HIGH */
+    z-index: 9999999; 
 }
 
-/* Show dropdown */
 .profile:hover .dropdown {
     display: block;
 }

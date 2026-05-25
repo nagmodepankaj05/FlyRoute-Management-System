@@ -8,7 +8,6 @@
 
 <style>
 
-/* BODY */
 body{
     margin:0;
     font-family: 'Segoe UI', sans-serif;
@@ -16,21 +15,18 @@ body{
     color:#333;
 }
 
-/* CONTAINER */
 .container{
     max-width:1100px;
     margin:auto;
     padding:20px;
 }
 
-/* TITLE */
 h2{
     text-align:center;
     color:white;
     margin-bottom:20px;
 }
 
-/* SEARCH BOX */
 .search-box{
     background: rgba(255,255,255,0.15);
     backdrop-filter: blur(12px);
@@ -43,7 +39,6 @@ h2{
     box-shadow:0 10px 30px rgba(0,0,0,0.3);
 }
 
-/* INPUTS */
 .search-box input{
     padding:12px;
     border:none;
@@ -52,7 +47,6 @@ h2{
     width:180px;
 }
 
-/* BUTTON */
 .search-box button{
     padding:12px 20px;
     border:none;
@@ -68,12 +62,10 @@ h2{
     transform:scale(1.05);
 }
 
-/* RESULTS */
 .results{
     margin-top:30px;
 }
 
-/* CARD */
 .card{
     background:white;
     border-radius:15px;
@@ -91,19 +83,16 @@ h2{
     transform:translateY(-5px);
 }
 
-/* LEFT */
 .flight-info{
     line-height:1.6;
 }
 
-/* PRICE */
 .price{
     font-size:20px;
     font-weight:bold;
     color:#ff3c00;
 }
 
-/* BUTTON */
 .book-btn {
     display: inline-block;
     padding: 10px 20px;
@@ -122,7 +111,6 @@ h2{
     transform: scale(1.05);
 }
 
-/* NO RESULT */
 .no-result{
     text-align:center;
     color:white;
@@ -139,7 +127,6 @@ h2{
 
 <h2>✈ Search Flights</h2>
 
-<!-- SEARCH FORM -->
 <form method="GET" class="search-box">
 
     <input type="text" name="source" placeholder="From (City)">
@@ -150,15 +137,12 @@ h2{
 
 </form>
 
-<!-- RESULTS -->
 <div class="results">
 
 <?php
 
-// DEFAULT QUERY (SHOW ALL)
 $query = "SELECT * FROM flights";
 
-// IF SEARCH IS USED
 if(isset($_GET['source']) && isset($_GET['destination']) && $_GET['source'] != "" && $_GET['destination'] != ""){
     
     $source = mysqli_real_escape_string($conn, $_GET['source']);
@@ -169,10 +153,8 @@ if(isset($_GET['source']) && isset($_GET['destination']) && $_GET['source'] != "
               AND destination='$destination'";
 }
 
-// EXECUTE QUERY
 $result = mysqli_query($conn, $query);
 
-// SHOW RESULTS
 if(mysqli_num_rows($result) > 0){
 
     while($row = mysqli_fetch_assoc($result)){

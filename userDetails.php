@@ -2,23 +2,19 @@
 session_start();
 include("config.php");
 
-// Admin check
 if(!isset($_SESSION['admin'])){
     header("Location: adminLogin.php");
     exit();
 }
 
-// TOTAL USERS
 $userCount = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as total FROM users"))['total'];
 
-// DELETE USER
 if(isset($_GET['delete'])){
     $id = $_GET['delete'];
     mysqli_query($conn, "DELETE FROM users WHERE id='$id'");
     header("Location: userDetails.php");
 }
 
-// SEARCH
 $search = "";
 if(isset($_POST['search'])){
     $search = $_POST['search'];
@@ -71,7 +67,6 @@ body{
     color:white;
 }
 
-/* BOXES */
 .boxes{
     display:flex;
     gap:20px;
@@ -96,7 +91,6 @@ body{
     cursor:pointer;
 }
 
-/* SEARCH */
 .search-box{
     text-align:center;
     margin:20px;
@@ -118,7 +112,6 @@ body{
     cursor:pointer;
 }
 
-/* TABLE */
 table{
     width:95%;
     margin:20px auto;
@@ -158,7 +151,6 @@ th{
 
 <body>
 
-<!-- NAVBAR -->
 <div class="navbar">
     <div class="logo">✈ FlyRoute</div>
 
@@ -174,7 +166,6 @@ th{
     </div>
 </div>
 
-<!-- BOXES -->
 <div class="boxes">
     <div class="box">
         <h3>Total Users</h3>
@@ -189,7 +180,6 @@ th{
     </div>
 </div>
 
-<!-- SEARCH -->
 <div class="search-box">
     <form method="POST">
         <input type="text" name="search" placeholder="Search users..." value="<?php echo $search; ?>">
@@ -197,7 +187,6 @@ th{
     </form>
 </div>
 
-<!-- USER TABLE -->
 <table>
 <tr>
     <th>ID</th>

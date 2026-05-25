@@ -2,13 +2,11 @@
 session_start();
 include("config.php");
 
-// Admin check
 if(!isset($_SESSION['admin'])){
     header("Location: adminLogin.php");
     exit();
 }
 
-// Get flight ID
 if(!isset($_GET['id'])){
     header("Location: flightDetails.php");
     exit();
@@ -16,17 +14,14 @@ if(!isset($_GET['id'])){
 
 $id = $_GET['id'];
 
-// Fetch flight data
 $flightQuery = mysqli_query($conn, "SELECT * FROM flights WHERE id='$id'");
 $flight = mysqli_fetch_assoc($flightQuery);
 
-// If flight not found
 if(!$flight){
     echo "<script>alert('Flight not found'); window.location='flightDetails.php';</script>";
     exit();
 }
 
-// UPDATE FLIGHT
 if(isset($_POST['updateFlight'])){
 
     $airline = mysqli_real_escape_string($conn, $_POST['airline']);

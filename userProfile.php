@@ -7,7 +7,6 @@ if (!isset($_SESSION['user'])) {
     exit();
 }
 
-// Get user details
 $name = $_SESSION['user'];
 
 $query = mysqli_query($conn, "SELECT * FROM users WHERE name='$name'");
@@ -27,7 +26,7 @@ $firstLetter = strtoupper(substr($user['name'], 0, 1));
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 
     <style>
-        /* Profile Avatar */
+
         .profile {
             position: relative;
             display: inline-block;
@@ -47,7 +46,6 @@ $firstLetter = strtoupper(substr($user['name'], 0, 1));
             font-size: 18px;
         }
 
-        /* Dropdown */
 
 
         .profile:hover .dropdown {
@@ -64,7 +62,6 @@ $firstLetter = strtoupper(substr($user['name'], 0, 1));
             margin: 10px 0;
         }
 
-        /* Dropdown buttons */
         .dropdown a {
             display: block;
             padding: 8px;
@@ -78,7 +75,6 @@ $firstLetter = strtoupper(substr($user['name'], 0, 1));
             background: #f2f2f2;
         }
 
-        /* Logout red */
         .logout {
             color: red;
         }
@@ -92,7 +88,6 @@ $firstLetter = strtoupper(substr($user['name'], 0, 1));
             right: -200px;
         }
 
-        /* Ensure nav is above everything */
         nav {
             position: fixed;
             top: 0;
@@ -105,14 +100,11 @@ $firstLetter = strtoupper(substr($user['name'], 0, 1));
             left: 30px;
         }
 
-        /* Dropdown */
         .dropdown {
             position: absolute;
             top: 60px;
             right: 0;
             width: 260px;
-
-            /* Glass Effect */
             background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(12px);
 
@@ -124,13 +116,11 @@ $firstLetter = strtoupper(substr($user['name'], 0, 1));
             display: none;
             z-index: 999999;
 
-            /* Animation */
             opacity: 0;
             transform: translateY(15px) scale(0.95);
             transition: all 0.3s ease;
         }
 
-        /* Show dropdown with animation */
         .profile:hover .dropdown {
             display: block;
             opacity: 1;
@@ -171,7 +161,6 @@ $firstLetter = strtoupper(substr($user['name'], 0, 1));
             transition: all 0.3s ease;
         }
 
-        /* Hover effect */
         .dropdown a:hover {
             background: linear-gradient(135deg, #ff8c00, #ff3c00);
             color: white;
@@ -193,7 +182,6 @@ $firstLetter = strtoupper(substr($user['name'], 0, 1));
 
 <body>
 
-    <!-- NAVIGATION -->
     <nav>
         <div class="nav__header">
             <div class="nav__logo">
@@ -232,7 +220,6 @@ $firstLetter = strtoupper(substr($user['name'], 0, 1));
         
     </nav>
 
-    <!-- HEADER -->
     <header id="home">
         <div class="header__container">
             <div class="header__content">
@@ -251,7 +238,6 @@ $firstLetter = strtoupper(substr($user['name'], 0, 1));
         </div>
     </header>
 
-    <!-- POPULAR DESTINATIONS -->
     <section class="section__container destination__container" id="about">
         <h2 class="section__header">Popular Destination</h2>
         <p class="section__description">
@@ -297,7 +283,6 @@ $firstLetter = strtoupper(substr($user['name'], 0, 1));
         </div>
     </section>
 
-    <!-- JOURNEY SECTION -->
     <section class="section__container journey__container" id="tour">
         <h2 class="section__header">Journey To The Sky Made Simple!</h2>
         <p class="section__description">
@@ -346,7 +331,6 @@ $firstLetter = strtoupper(substr($user['name'], 0, 1));
         </div>
     </section>
 
-    <!-- SHOWCASE/PACKAGE -->
     <section class="section__container showcase__container" id="package">
         <div class="showcase__image">
             <img src="assets/showcase.jpg" alt="showcase" />
@@ -371,7 +355,6 @@ $firstLetter = strtoupper(substr($user['name'], 0, 1));
         </div>
     </section>
 
-    <!-- BANNER STATS -->
     <section class="section__container banner__container">
         <div class="banner__card">
             <h4>10+</h4>
@@ -387,7 +370,6 @@ $firstLetter = strtoupper(substr($user['name'], 0, 1));
         </div>
     </section>
 
-    <!-- DISCOVER SECTION -->
     <section class="section__container discover__container">
         <h2 class="section__header">Discover The World From Above</h2>
         <p class="section__description">
@@ -418,17 +400,16 @@ $firstLetter = strtoupper(substr($user['name'], 0, 1));
         </div>
     </section>
 
-    <!-- CLIENT TESTIMONIALS -->
     <section class="section__container client__container">
         <h2 class="section__header">Loved By Over Thousand Travelers</h2>
         <p class="section__description">
             Discover the stories of wanderlust and cherished memories through the eyes of our valued clients.
         </p>
-        <!-- Slider main container -->
+        
         <div class="swiper">
-            <!-- Additional required wrapper -->
+            
             <div class="swiper-wrapper">
-                <!-- Slides -->
+                
                 <div class="swiper-slide">
                     <div class="client__card">
                         <div class="client__content">
